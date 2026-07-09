@@ -15,13 +15,22 @@ The name: *itqan* is the perfecting of one's craft — doing work as if it will 
 
 ## Status
 
-**Spec stage.** The framework is specified and decision-closed; the payload (templates,
-rituals, install protocol) is stage 1.
+**Stage 1 complete — payload written; first install (stage 2) in progress.**
 
-- [`docs/SPEC.md`](docs/SPEC.md) — the decision-closed framework spec: what it is, the
-  six-role spine, profiles, decisions, non-goals, build order.
+- [`INSTALL.md`](INSTALL.md) — the model-executed install protocol. To install itqan into a
+  project, point a capable model at this file and the target repo.
+- [`PHILOSOPHY.md`](PHILOSOPHY.md) — the diagnosis and the 8 principles, one page.
+- [`templates/`](templates/) — the six-role spine as fill-in templates (lite + full profiles).
+- [`rituals/`](rituals/) — session-start/end, release, distillation, supersede: one page each.
+- [`rules/`](rules/) — the 8 mined standing rules + the guardrails (delegation, tiering,
+  human gates).
+- [`docs/SPEC.md`](docs/SPEC.md) — the decision-closed framework spec: the six-role spine,
+  profiles, decisions D1–D9, non-goals, build order.
 - [`docs/MINING.md`](docs/MINING.md) — the evidence: what was mined from hadaya, nadim,
   salla-template, and the session archives; what ran vs. what was only designed.
+- [`docs/research/`](docs/research/) — the canonical home of the upstream research: the
+  engineering-system design record, the agentic playbook (the loop blueprint), and the
+  memory-system completion note.
 
 ## The core ideas (one screen)
 

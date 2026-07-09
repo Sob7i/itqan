@@ -155,11 +155,13 @@ docs disagree, verify against reality and fix the stale one. No second memory st
 
 ## §8 — Stage & build order (pain-gated)
 
-1. **Now (this session):** SPEC.md + MINING.md committed; repo skeleton per §2. ← *you are here*
-2. **Stage 1 — write the payload:** PHILOSOPHY, INSTALL protocol, templates, rituals, rules
-   (~1 focused session; mechanical given this spec — cloud/Sonnet execution, Fable review).
-3. **Stage 2 — first install (win condition):** run INSTALL.md on G1's target; the protocol
-   must produce a working instantiation without hand-editing. Fix the protocol, not the output.
+1. **Done 2026-07-09:** SPEC.md + MINING.md committed; repo skeleton per §2.
+2. **Done 2026-07-09 — payload written:** PHILOSOPHY, INSTALL protocol, templates, rituals,
+   rules (Sonnet execution from this spec, Fable review; 3 integration defects found and
+   fixed in INSTALL.md — itqan-internal reference resolution, contract path convention).
+3. **Stage 2 — first install (win condition):** run INSTALL.md on nadim (D7); the protocol
+   must produce a working instantiation without hand-editing. Fix the protocol, not the
+   output. ← *you are here*
 4. **Stage 3 — migration install:** absorb hadaya's existing docs (INDEX/ROADMAP/strays
    superseded properly). Proves the absorb path.
 5. **Then:** harvest learnings back (D4), revisit packaging (D1) and the loop blueprint only
