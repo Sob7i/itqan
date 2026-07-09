@@ -35,6 +35,11 @@ Ask only what you cannot infer. The five decisions you need:
 Default on ambiguity: **start lite**. Files are graduated later by the triggers in SPEC §4,
 and adding a file when pain arrives is cheap; retiring an unused one is chaos.
 
+Answers may arrive pre-batched (from the owner asynchronously, or via an owner-proxy) instead
+of live back-and-forth — treat them as authoritative either way, and record which questions
+were answered and how in the profile ADR (Phase 4.3), so a future session can tell decided
+from assumed.
+
 ## Phase 2 — Choose the profile
 
 - **Lite** (default): router + `docs/HANDOFF.md` + `docs/DECISIONS.md` + `docs/LEARNINGS.md`.
@@ -78,6 +83,9 @@ the target. Resolve them by profile:
   with feature specs beside it as `docs/specs/<feature>.spec.md`.
 - Either way: after instantiation, `grep -r 'rituals/\|rules/\|CLAUDE.router' <target>` must
   only hit paths that actually resolve in the target. This is part of Phase 5.
+- This applies to references you *write*, not just ones you fix: when fresh content cites
+  where a rule or ritual came from, name the framework ("mined by itqan", "see the itqan
+  spec"), never an itqan-internal path the target can't resolve.
 
 1. **Router** (`CLAUDE.md` at project root, from `templates/CLAUDE.router.md`): project
    one-liner · session rituals (start/end, from `rituals/`) · doc map (routing table over the
@@ -102,7 +110,13 @@ the target. Resolve them by profile:
 
 ## Phase 5 — Verify (the installer's own gate)
 
-- [ ] Every command written into the router was actually run and worked.
+- [ ] Every command written into the router was actually run and worked. Where the owner
+      approved skipping an expensive run (a full QA suite, a deploy), the middle tier is
+      **verify-by-inspection**: cross-check the documented command against the actual
+      scripts/config it invokes, and mark it as inspected-not-run in the PR body.
+- [ ] The seeds were actually written, not just planned: profile ADR in the decisions file,
+      lessons seeded from Phase 3 findings + the auto-memory bank, deferred items moved into
+      the backlog.
 - [ ] Every doc-map link resolves; every absorbed/superseded doc has its pointer.
 - [ ] No dangling itqan-internal references survive (Phase 4 step 0's grep is clean).
 - [ ] No two docs answer the same question (grep for orphaned "start here"/"read first" claims).
@@ -112,9 +126,10 @@ the target. Resolve them by profile:
 
 ## Phase 6 — Land
 
-One branch, one PR: `chore/itqan-install`. The PR body lists: profile + reason, files created,
-docs absorbed/superseded (with reasons), lessons seeded, and anything Phase 5 caught. The owner
-merges — the installer never self-merges. After merge, add/update the project's entry in Claude
+One branch, one PR: `chore/itqan-install`. The PR body lists: profile + a pointer to the
+profile ADR (don't restate it), files created vs. modified, docs absorbed/superseded (with
+reasons), lessons seeded, and anything Phase 5 caught (including inspected-not-run commands).
+The owner merges — the installer never self-merges. After merge, add/update the project's entry in Claude
 auto-memory: one line saying the project runs Itqan and the router is the entry point.
 
 ## After install

@@ -84,8 +84,10 @@ docs disagree, verify against reality and fix the stale one. No second memory st
 
 ## §4 — Profiles and the growth path
 
-- **Lite** (proven by nadim): router + HANDOFF + DECISIONS + LEARNINGS. For solo projects,
-  single track, no release cadence yet.
+- **Lite** (proven by nadim): router + HANDOFF + DECISIONS + LEARNINGS + BACKLOG. For solo
+  projects, single track, no release cadence yet. (BACKLOG is in both profiles — the
+  deferred-work rule depends on it existing; resolved during install #1, which found SPEC
+  and templates contradicting each other on this.)
 - **Full** (proven by hadaya): adds COMPASS + per-track handoffs, the spec queue with
   SPEC-CONTRACT gates, BACKLOG, CHANGELOG + release/regression rituals, KNOWLEDGE/MISTAKES split.
 - **Graduation is pain-gated, per file** — the install defines the triggers: a second parallel
@@ -159,11 +161,15 @@ docs disagree, verify against reality and fix the stale one. No second memory st
 2. **Done 2026-07-09 — payload written:** PHILOSOPHY, INSTALL protocol, templates, rituals,
    rules (Sonnet execution from this spec, Fable review; 3 integration defects found and
    fixed in INSTALL.md — itqan-internal reference resolution, contract path convention).
-3. **Stage 2 — first install (win condition):** run INSTALL.md on nadim (D7); the protocol
-   must produce a working instantiation without hand-editing. Fix the protocol, not the
-   output. ← *you are here*
+3. **Done 2026-07-09 — first install (win condition met):** a fresh Sonnet agent executed
+   INSTALL.md cold on nadim → conformance PR (nadim #9) with zero hand-editing needed, plus
+   a 6-item protocol-defect report, all fixed here same-day ("fix the protocol, not the
+   output"): pre-batched interview answers, BACKLOG lite/full contradiction, don't-write-new
+   itqan-internal references, seeds-actually-written check, verify-by-inspection tier,
+   PR-body ADR pointer.
 4. **Stage 3 — migration install:** absorb hadaya's existing docs (INDEX/ROADMAP/strays
-   superseded properly). Proves the absorb path.
+   superseded properly). Proves the absorb path. Also due at this maturity: itqan
+   self-instantiates its own lite profile (D6). ← *you are here*
 5. **Then:** harvest learnings back (D4), revisit packaging (D1) and the loop blueprint only
    when their pain is felt.
 
