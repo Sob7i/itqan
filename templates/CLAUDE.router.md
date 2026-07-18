@@ -16,7 +16,9 @@ reality before acting on it. See `rituals/session-start.md`.
 
 **End:** update `{{state-doc-path}}`, append the dated session-log line, add new lessons to
 `{{lessons-doc-path}}`, record new decisions in `{{decisions-doc-path}}`, and push deferred
-work to `{{backlog-doc-path}}`. Docs ship in the **same commit/PR** as the code they describe.
+work to `{{backlog-doc-path}}`. **If observable behaviour changed, update
+`{{features-doc-path}}` in the same PR as the code** — that file is only trustworthy if it is
+never allowed to lag. Docs ship in the **same commit/PR** as the code they describe.
 See `rituals/session-end.md`.
 
 ## Doc map (where knowledge lives)
@@ -28,10 +30,16 @@ See `rituals/session-end.md`.
 | Question | File |
 |---|---|
 | Where are we, what's next | `{{state-doc-path}}` |
+| **What the system does today** | `{{features-doc-path}}` |
 | Why we chose X (don't re-litigate) | `{{decisions-doc-path}}` |
 | What we must not re-buy | `{{lessons-doc-path}}` |
 | Deferred work not yet scheduled | `{{backlog-doc-path}}` |
 | {{additional-doc-map-rows}} | |
+
+**Before building anything, check `{{features-doc-path}}` for what already exists.** It is the
+answer to "does the system already do X?" — including its *Deliberately not supported* section,
+which records behaviours that were decided against. Building something already there, or
+rebuilding something deliberately removed, is the specific waste that file prevents.
 
 ## Invariants (never violate)
 

@@ -17,7 +17,12 @@ session-start ritual work.
    otherwise be silently re-litigated later.
 5. **Push deferred work to `BACKLOG.md`** as an entry — never leave it as a sentence buried
    in the session log or a PR description, where it will be forgotten.
-6. **Ship docs in the same commit/PR as the code they describe.** Do not defer doc updates
+6. **Update `FEATURES.md` if observable behaviour changed** — add the row, edit it in place,
+   or move it to *Deliberately not supported*. Ask it as a question rather than waiting to
+   notice: *would a user see anything different after this session?* If yes, the map changes
+   in this same commit/PR. This is the checkpoint that keeps the map trustworthy; a map
+   updated on a cadence instead of per-change is already stale by the time anyone reads it.
+7. **Ship docs in the same commit/PR as the code they describe.** Do not defer doc updates
    to a follow-up — that is how docs and code drift apart.
 
 ## Why

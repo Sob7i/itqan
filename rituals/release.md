@@ -3,8 +3,18 @@
 Condensed from a proven process (three real releases, followed each time). Applies once a
 project has `CHANGELOG.md` + versions users depend on (full profile, or lite + CHANGELOG).
 
+> **Runs second.** If the project promotes builds to production users, `rituals/release-notes.md`
+> runs first and must be complete: it verifies the build's behaviour against `docs/FEATURES.md`
+> and produces `docs/releases/vX.Y.Z.md`. This ritual assigns and tags the version — a claim
+> about behaviour that verification has already checked. Do not start step 1 with unverified
+> rows outstanding.
+
 ## Steps
 
+0. **Confirm verification is complete** — `docs/releases/vX.Y.Z.md` exists, every row has a
+   result, and the owner has approved it. Skip only if the project has not yet adopted the
+   release-notes ritual (no production promotion), in which case say so explicitly in the
+   release PR rather than leaving the omission silent.
 1. **Propose the version bump** (patch / minor / major) based on `CHANGELOG.md`'s
    `[Unreleased]` section — and **wait for explicit owner approval before tagging.** Never
    silently tag; tags are irreversible.
@@ -18,6 +28,8 @@ project has `CHANGELOG.md` + versions users depend on (full profile, or lite + C
 6. **Create the release** (e.g. GitHub Release) using the `[X.Y.Z]` CHANGELOG section
    verbatim as the notes — the changelog is already release-ready because entries landed
    with their PRs (see `CLAUDE.router.md`'s changelog rule), not written at release time.
+   Link `docs/releases/vX.Y.Z.md` from the release for the verification record; the changelog
+   section is what users read, the verification file is what the team can audit later.
 
 ## Why
 

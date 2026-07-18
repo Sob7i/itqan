@@ -42,6 +42,8 @@ itqan/
 │   ├── KNOWLEDGE.md        #   distilled rubric slot (full; content is always per-domain)
 │   ├── MISTAKES.md         #   append-only raw capture (full, loop-stage)
 │   ├── BACKLOG.md          #   deferred-work tracker
+│   ├── FEATURES.md         #   the behaviour map: what the system does today (both profiles)
+│   ├── RELEASE-NOTES.md    #   per-release verification slice of the behaviour map
 │   ├── CHANGELOG.md        #   Keep-a-Changelog seed + changelog-on-merge rule
 │   ├── SPEC-CONTRACT.md    #   the gate template: §1–§4 describe, §5–§7 gate, findings slot
 │   └── spec.template.md    #   per-feature spec file consuming the contract
@@ -49,6 +51,7 @@ itqan/
 │   ├── session-start.md    #   read router → state doc → VERIFY against reality (git/PRs/app)
 │   ├── session-end.md      #   checkpoint: state+log+lessons+backlog, same commit as code
 │   ├── release.md          #   propose bump → wait for approval → fold changelog → tag → notes
+│   ├── release-notes.md    #   diff the behaviour map → verification steps → pre-prod gate
 │   ├── distillation.md     #   raw capture → rubric graduation → delete graduated lines
 │   └── supersede.md        #   how a doc dies: archived-with-reason or superseded-by header —
 │                           #     never silent abandonment
@@ -63,10 +66,11 @@ itqan/
                             #   page-only-on-BLOCKED, no-self-merge, no-op-is-not-progress
 ```
 
-## §3 — The six roles and the one-way flow (the core design)
+## §3 — The seven roles and the one-way flow (the core design)
 
-Every instantiation, at any scale, fills six roles — the convergent structure found in all three
-live instances:
+Every instantiation, at any scale, fills seven roles. Six are the convergent structure found in
+all three live instances; the seventh (**Behaviour**) was added by D10 to close a gap none of the
+three had filled — see the decision for its evidence status.
 
 | Role | Question it answers | Lite file | Full file |
 |---|---|---|---|
@@ -75,25 +79,73 @@ live instances:
 | **Queue** | what's decided and ready to build | "Next up" list in HANDOFF | `docs/specs/*.spec.md` (decision-closed only) |
 | **Decisions** | why we chose X, don't re-litigate | `docs/DECISIONS.md` | `DECISIONS.md` + COMPASS locked ledger |
 | **Lessons** | what we must not re-buy | `docs/LEARNINGS.md` | `MISTAKES.md` (raw) → `KNOWLEDGE.md` (rubric) |
-| **Record** | what shipped | git history + release notes | `CHANGELOG.md` + release process |
+| **Behaviour** | what the system does *today* | `docs/FEATURES.md` | `docs/FEATURES.md` + `docs/releases/` notes |
+| **Record** | what changed, and when | git history | `CHANGELOG.md` + release process |
+
+**Behaviour vs. Record — the distinction the seventh role exists to hold.** Record is
+*delta-shaped and chronological*: what changed, in the order it changed. Behaviour is
+*state-shaped and cumulative*: what is true of the system right now, regardless of when it became
+true. A changelog cannot answer "does the system do X?" without replaying every entry ever
+written, and a spec cannot answer it either — specs describe intent at build time, per feature,
+and go stale the moment the next feature touches the same surface. `FEATURES.md` is the only file
+that answers it directly, and release notes are its per-release verification slice (§3.1).
 
 **Knowledge flows one way:** raw capture → distillation → rubric → sharper specs. One writer per
-file per stage. Claude auto-memory (`~/.claude/projects/…/memory/`) is a **seventh, personal
-layer** — the owner's preferences and cross-project facts, never project state; when it and repo
-docs disagree, verify against reality and fix the stale one. No second memory store, ever.
+file per stage. Claude auto-memory (`~/.claude/projects/…/memory/`) is a **personal layer beside
+all seven** — the owner's preferences and cross-project facts, never project state; when it and
+repo docs disagree, verify against reality and fix the stale one. No second memory store, ever.
+
+## §3.1 — Behaviour: the feature map and release notes
+
+The role has two artifacts, and they are the same knowledge at two altitudes:
+
+| Artifact | Shape | Lifetime | Written when |
+|---|---|---|---|
+| `docs/FEATURES.md` | The standing map: every user-facing behaviour the system has, grouped by surface, each with its observable outcome | Permanent, edited in place | In the **same PR** as any behavioural change |
+| `docs/releases/vX.Y.Z.md` | The diff of that map for one release, plus how to verify each changed behaviour | Frozen at release | At release, by diffing the map |
+
+**Release notes here are a pre-production verification artifact, not marketing copy and not a
+changelog.** Their consumer is whoever (human or automated suite) has to confirm the build is
+safe to promote: each entry names a behaviour that changed, the surface it lives on, and the
+steps that prove it works. This is why they derive from the feature map rather than from
+`[Unreleased]` — the changelog says *what changed*, the release notes say *what to check and how
+to check it*, and only the behaviour map knows the full surface a change touched.
+
+**Why this earns a role rather than a folder.** The understanding-debt failure it prevents is
+specific to agentic building: a model can ship correct, tested, reviewed behaviour that no human
+ever forms a mental model of. Nothing in the other six roles catches this — the code is good, the
+decisions are recorded, the lessons are captured, and the system still drifts outside human
+scope one silently-correct feature at a time. The debt compounds because each unmapped behaviour
+makes the next spec slightly blinder to what already exists.
+
+**The staleness risk, stated plainly.** `FEATURES.md` is the highest-staleness-risk file in the
+spine: it is the largest, and it must change on every behavioural change rather than on a
+cadence. A stale feature map is *worse than no feature map* — it produces confident wrong
+answers, where absence at least produces a question. Two mechanisms defend it, and both are
+load-bearing: the `paired-docs-update-together` standing rule (the map is a paired doc of any
+behavioural change), and the release ritual, which reality-tests the map against the running
+system before every promotion. A project that adopts the file without the release-time
+verification has adopted the risk without the defense.
 
 ## §4 — Profiles and the growth path
 
-- **Lite** (proven by nadim): router + HANDOFF + DECISIONS + LEARNINGS + BACKLOG. For solo
-  projects, single track, no release cadence yet. (BACKLOG is in both profiles — the
+- **Lite** (proven by nadim): router + HANDOFF + DECISIONS + LEARNINGS + BACKLOG + FEATURES. For
+  solo projects, single track, no release cadence yet. (BACKLOG is in both profiles — the
   deferred-work rule depends on it existing; resolved during install #1, which found SPEC
-  and templates contradicting each other on this.)
+  and templates contradicting each other on this. FEATURES is in both profiles by D11 — the
+  understanding-debt pain is structural to agentic building, not project-specific.)
 - **Full** (proven by hadaya): adds COMPASS + per-track handoffs, the spec queue with
-  SPEC-CONTRACT gates, BACKLOG, CHANGELOG + release/regression rituals, KNOWLEDGE/MISTAKES split.
+  SPEC-CONTRACT gates, BACKLOG, CHANGELOG + release/regression rituals, KNOWLEDGE/MISTAKES split,
+  and `docs/releases/` notes derived from the feature map.
 - **Graduation is pain-gated, per file** — the install defines the triggers: a second parallel
   track ⇒ COMPASS; the first real release ⇒ CHANGELOG + release ritual; LEARNINGS grows past ~40
   lines or lessons stop being findable ⇒ split MISTAKES/KNOWLEDGE; a feature gets rebuilt because
-  a decision surfaced mid-build ⇒ SPEC-CONTRACT gates.
+  a decision surfaced mid-build ⇒ SPEC-CONTRACT gates; the first promotion to production users
+  ⇒ the release-notes ritual on top of the already-present feature map.
+- **The two exceptions to pain-gating are BACKLOG and FEATURES**, and both are deliberate: a
+  rule depends on the first existing, and the pain the second answers has already been felt
+  across every agentic project rather than waiting to be re-felt per project (D11). Every other
+  file still earns its place by relieving a pain the project itself has hit.
 - The **loop** (eval gate, auto-capture, scheduler — playbook stages 3–6) is *referenced* by
   PHILOSOPHY.md as the destination, staged behind its own felt pain. Itqan v1 ships the ground
   the loop will later stand on, not the loop.
@@ -106,7 +158,8 @@ docs disagree, verify against reality and fix the stale one. No second memory st
 | Capture must be zero-schema or it dies | hadaya's hours-tracked work-log TEMPLATE abandoned; freeform PR narratives thrived; `/learn`-style MISTAKES designed-but-never-ran when it required wiring | ✅ |
 | A single honest entry point prevents doc chaos | hadaya's two-"start here" drift (INDEX vs COMPASS) is exactly what nadim's router avoided | ✅ |
 | Handoffs go stale; rituals must say verify-vs-reality | nadim HANDOFF claimed "no remote" while 4 PRs sat merged; sideways-merge repeated twice in one day | ✅ |
-| Models can execute an install protocol without tooling | ⏭️ deferred to first install — the win condition of stage 1 (§8); if it proves unreliable, D1 falls back to a script | |
+| Models can execute an install protocol without tooling | ⏭️ deferred to first install — the win condition of stage 1 (§8); if it proves unreliable, D1 falls back to a script | ✅ (install #1, nadim) |
+| A behaviour map stays current enough to be trusted | ⏭️ **unvalidated** — D10 is owner-asserted, not mined; no live instance has run one yet. Falsification condition and fallback recorded in D10 | |
 
 ## §6 — Decisions (recorded; do not re-litigate silently)
 
@@ -145,6 +198,36 @@ docs disagree, verify against reality and fix the stale one. No second memory st
   model ships with the loop blueprint, not the v1 rules — it presumes scheduling machinery.
 - **D9 · Visibility: private for now** (closed by owner, 2026-07-09). Nothing in v1 blocks going
   public later.
+- **D10 · Behaviour is a seventh role, not a folder under Record** (closed by owner,
+  2026-07-18). `FEATURES.md` answers "what does the system do today"; `CHANGELOG.md`/git answer
+  "what changed, and when". Record is delta-shaped and chronological, Behaviour is state-shaped
+  and cumulative — folding them into one role makes one file answer two questions, which is the
+  exact "two start-heres" failure mode §3 exists to prevent, one level down. Release notes are
+  the per-release verification slice of the behaviour map (§3.1), consumed by whoever tests the
+  build before production — not marketing copy, and not a second changelog.
+  *(Rejected: extending the Record role — cheaper and preserves "six roles, any scale", but
+  conflates a cumulative doc with a delta doc. Rejected: templates + ritual with no role — fills
+  the gap in practice while leaving it unnamed in the spec, so installs would drop it first
+  under time pressure.)*
+  **Evidence status: owner-asserted, not mined.** Unlike D1–D9, this role does not come from
+  the three live instances — none of them had it. It comes from a pain the owner has felt
+  directly in agentic building: a model ships correct, reviewed behaviour that no human ever
+  forms a mental model of, and the resulting understanding debt compounds because each unmapped
+  behaviour makes the next spec blinder to what already exists. This is a deliberate,
+  flagged exception to §7's "every included rule/ritual carries mined evidence". It is honest
+  to name it as such rather than to retrofit evidence. **Falsification condition:** if installs
+  #3–#5 produce feature maps that go stale faster than they are read, or that no session
+  actually consults, D10 is wrong and Behaviour folds back into Record.
+- **D11 · FEATURES ships in both profiles from day one** (closed by owner, 2026-07-18). Not
+  pain-gated, unlike every file except BACKLOG. The reasoning the owner closed on: the
+  understanding-debt pain is *structural to agentic coding itself*, present from the first
+  agent-written feature, so requiring each project to re-feel it before earning the file just
+  buys the same lesson repeatedly — which principle 5 already forbids. Release *notes* remain
+  pain-gated on the first production promotion; the map does not.
+  *(Rejected: full-profile-only with a lite graduation trigger — consistent with principle 6,
+  but principle 6 exists to stop machinery being adopted before its pain is felt, and here the
+  pain is already felt everywhere. The rule and its exception are both recorded so a future
+  session can see this was decided, not overlooked.)*
 
 ## §7 — Non-goals (v1)
 
@@ -167,11 +250,18 @@ docs disagree, verify against reality and fix the stale one. No second memory st
    output"): pre-batched interview answers, BACKLOG lite/full contradiction, don't-write-new
    itqan-internal references, seeds-actually-written check, verify-by-inspection tier,
    PR-body ADR pointer.
-4. **Stage 3 — migration install:** absorb hadaya's existing docs (INDEX/ROADMAP/strays
-   superseded properly). Proves the absorb path. Also due at this maturity: itqan
-   self-instantiates its own lite profile (D6). ← *you are here*
-5. **Then:** harvest learnings back (D4), revisit packaging (D1) and the loop blueprint only
-   when their pain is felt.
+4. **Done 2026-07-18 — the Behaviour role (D10/D11):** seventh role added to the spine with
+   `templates/FEATURES.md`, `templates/RELEASE-NOTES.md`, and `rituals/release-notes.md`;
+   wired into the router template, INSTALL phases 2/4/5, and the
+   `paired-docs-update-together` rule. Owner-asserted evidence, falsification condition
+   recorded in D10.
+5. **Stage 3 — migration install:** absorb hadaya's existing docs (INDEX/ROADMAP/strays
+   superseded properly). Proves the absorb path, and is the first real test of D10 — hadaya has
+   three shipped releases whose behaviour was never mapped, so its feature map must be
+   *reconstructed* rather than accumulated. Also due at this maturity: itqan self-instantiates
+   its own lite profile (D6). ← *you are here*
+6. **Then:** harvest learnings back (D4), revisit packaging (D1) and the loop blueprint only
+   when their pain is felt. Check D10's falsification condition after installs #3–#5.
 
 ## Done-means (this spec)
 
