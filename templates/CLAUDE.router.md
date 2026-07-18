@@ -68,8 +68,16 @@ rebuilding something deliberately removed, is the specific waste that file preve
 
 ## Git & PR workflow
 
-<!-- installer: branch/commit/PR shape actually used by this project. If releases exist,
-     link rituals/release.md here too. -->
+<!-- installer: branch/commit/PR shape actually used by this project — observed from the real
+     branch/PR history, not assumed. Name the actual branches; the portable shape is
+     feature branch → PR (agent opens) → integration branch → main (owner merges, after a
+     release). If the project has no integration branch, say so explicitly and name what
+     feature branches target instead.
+
+     Whatever the names, three things are NOT project-specific and must survive here (see
+     rules/guardrails.md, "Branch & merge discipline"): an agent never runs a merge; PRs are
+     never opened from a long-lived branch unless the owner asks; main receives shipped work
+     only. If releases exist, link rituals/release.md here too. -->
 
 {{git-pr-workflow}}
 

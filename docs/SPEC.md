@@ -63,7 +63,9 @@ itqan/
     │                       #   together · comment-out-dont-delete (might-return UI)
     └── guardrails.md       # delegation model (lead validates, sub-agents execute), model
                             #   tiering, human gates (merge/tag/destructive), skill-vetting,
-                            #   page-only-on-BLOCKED, no-self-merge, no-op-is-not-progress
+                            #   page-only-on-BLOCKED, no-self-merge, branch & merge discipline
+                            #   (agent never merges; feature→integration→main, owner-gated),
+                            #   no-op-is-not-progress
 ```
 
 ## §3 — The seven roles and the one-way flow (the core design)

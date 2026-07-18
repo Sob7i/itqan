@@ -471,6 +471,24 @@
       </tbody>
     </table>
   </div>
+
+  <div class="callout risk">
+    <p><strong>Human gates — where the system stops and waits.</strong></p>
+    <p>
+      Merging is <em>not an agent action</em>. The narrow rule is no-self-merge; the general
+      one is that an agent's output is a PR, and the PR is where its authority ends. Work flows
+      <code>feature branch → PR (agent opens) → integration branch → main (owner merges, after
+      a release)</code>. PRs are never opened from a long-lived branch unless the owner asks —
+      a PR headed by the integration branch promotes everything sitting on it, making its scope
+      an accident of timing rather than a decision.
+    </p>
+    <p>
+      The tempting exception — a clean, approved, single-commit PR with green checks — is
+      exactly the case where an agent's judgment feels sufficient and isn't: it cannot see
+      release timing, coordination, or why the owner is holding something back. "Ship it"
+      authorizes the <em>work</em>, not the merge. See <code>rules/guardrails.md</code>.
+    </p>
+  </div>
 </section>
 
 <section>
@@ -504,7 +522,8 @@
 │   ├── release.md · distillation.md · supersede.md
 └── rules/
     ├── standing-rules.md   <span class="c"># the 8 mined rules</span>
-    └── guardrails.md       <span class="c"># delegation, tiering, human gates</span></pre>
+    └── guardrails.md       <span class="c"># delegation, tiering, human gates,</span>
+                            <span class="c">#   branch &amp; merge discipline</span></pre>
 </section>
 
 <section>

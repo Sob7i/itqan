@@ -149,7 +149,9 @@ the target. Resolve them by profile:
 
 ## Phase 6 — Land
 
-One branch, one PR: `chore/itqan-install`. The PR body lists: profile + a pointer to the
+One branch, one PR: `chore/itqan-install`, targeting the project's integration branch if it
+has one (never `main` directly, and never opened from a long-lived branch — see
+`rules/guardrails.md`, "Branch & merge discipline"). The PR body lists: profile + a pointer to the
 profile ADR (don't restate it), files created vs. modified, docs absorbed/superseded (with
 reasons), lessons seeded, and anything Phase 5 caught (including inspected-not-run commands).
 State the feature map's coverage explicitly — which surfaces are mapped, which are listed as
