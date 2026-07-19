@@ -49,3 +49,17 @@ each stage behind its own felt pain.
    One entry point stays honest; state docs are verified against reality, not trusted.
 8. **Different layers, different philosophies** — product layer thin & durable (invariants),
    feature layer thick & strict (closed specs), build layer mechanical (execution only).
+9. **What the system does must stay legible without reading the code.** Agentic building has a
+   failure mode the other principles miss: a model ships behaviour that is correct, tested, and
+   reviewed, and that no human ever forms a mental model of. Nothing is broken, so nothing
+   raises an alarm — and the debt compounds, because every unmapped behaviour makes the next
+   spec blinder to what already exists. A behaviour map maintained as code changes is the cheap
+   payment; archaeology across the diff history is the expensive one.
+
+## A note on principle 9
+
+It is the one principle not mined from a live instance — it comes from felt pain rather than
+from evidence in the archives, and SPEC D10 records that honestly along with the condition that
+would prove it wrong. It is stated here anyway because the diagnosis that opens this page is
+about *upstream* fuzziness, and understanding debt is the same disease pointed backwards: a spec
+written against a system nobody can see clearly is fuzzy before anyone writes a line of it.
