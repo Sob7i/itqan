@@ -20,7 +20,7 @@ Behaviour role (D10/D11) landed 2026-07-18. Stage 3 — the migration install �
 
 - [`INSTALL.md`](INSTALL.md) — the model-executed install protocol. To install itqan into a
   project, point a capable model at this file and the target repo.
-- [`PHILOSOPHY.md`](PHILOSOPHY.md) — the diagnosis and the 8 principles, one page.
+- [`PHILOSOPHY.md`](PHILOSOPHY.md) — the diagnosis and the 9 principles, one page.
 - [`templates/`](templates/) — the seven-role spine as fill-in templates (lite + full profiles),
   including [`FEATURES.md`](templates/FEATURES.md) (the behaviour map, both profiles) and
   [`RELEASE-NOTES.md`](templates/RELEASE-NOTES.md) (pre-production verification).
