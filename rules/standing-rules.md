@@ -63,6 +63,12 @@ without the other.
 describing code) drift apart the moment they're allowed to land separately.
 **How to apply:** before opening a PR, check whether it changes anything a doc describes; if
 so, the doc update is part of the same PR, not a follow-up.
+**Highest-stakes instance — the behaviour map:** if the PR changes observable behaviour, the
+`FEATURES.md` row changes in that same PR. This is the one paired doc where lagging is not
+merely untidy: the map's whole value is that it can be trusted without reading code, so a map
+that lags by even one PR answers confidently and wrongly. Adding behaviour adds a row; changing
+it edits the row in place; removing it moves the row to *Deliberately not supported* with the
+decision that closed it. (Extended 2026-07-18 with the Behaviour role — SPEC D10.)
 
 ## comment-out-dont-delete
 

@@ -22,7 +22,7 @@
 
 ## Phase 1 — Interview the owner (short; batch the questions)
 
-Ask only what you cannot infer. The five decisions you need:
+Ask only what you cannot infer. The six decisions you need:
 
 | # | Question | Drives |
 |---|---|---|
@@ -31,6 +31,7 @@ Ask only what you cannot infer. The five decisions you need:
 | 3 | Has a feature ever been rebuilt because a decision surfaced mid-build? Which? | SPEC-CONTRACT gates now vs deferred, and the seed findings to mine |
 | 4 | Any hard invariants — rules that are *never* violated regardless of feature? | Invariants section of the router |
 | 5 | Owner's working preferences not already in Claude auto-memory (commit style, PR granularity, review flow)? | Router conventions |
+| 6 | Do builds get promoted to production users, and who verifies before promotion (human, suite, nobody yet)? | Release-notes ritual now vs deferred; how the feature map's Verify column is written |
 
 Default on ambiguity: **start lite**. Files are graduated later by the triggers in SPEC §4,
 and adding a file when pain arrives is cheap; retiring an unused one is chaos.
@@ -42,7 +43,9 @@ from assumed.
 
 ## Phase 2 — Choose the profile
 
-- **Lite** (default): router + `docs/HANDOFF.md` + `docs/DECISIONS.md` + `docs/LEARNINGS.md`.
+- **Lite** (default): router + `docs/HANDOFF.md` + `docs/DECISIONS.md` + `docs/LEARNINGS.md` +
+  `docs/BACKLOG.md` + `docs/FEATURES.md`. The last two are in **both** profiles and are not
+  pain-gated (SPEC §4, D11) — do not defer them to keep the install small.
 - **Full** (only when the interview shows the pain *already exists*): add `COMPASS.md` +
   `docs/handoffs/HANDOFF-<track>.md` per live track, `docs/specs/` + SPEC-CONTRACT,
   `docs/BACKLOG.md`, `CHANGELOG.md` + release ritual, and split LEARNINGS into
@@ -102,7 +105,22 @@ the target. Resolve them by profile:
 4. **Lessons**: seed from Phase 3 findings, the project's Claude auto-memory bank
    (`~/.claude/projects/<project-dir>/memory/` — feedback-type files), and any gotchas the
    existing docs recorded. Dated one-liners, prunable.
-5. **Gates** (if profile includes them): instantiate SPEC-CONTRACT with §5–§7 standing prompts
+5. **Behaviour** (`docs/FEATURES.md`, from `templates/FEATURES.md`, **both profiles**): map what
+   the system does **today**, by reading the code and running it — not by reading its README,
+   which describes intent and is frequently stale. Group by the surfaces the project actually
+   has (screens, endpoints, commands, jobs), one row per behaviour a user could notice
+   changing. Fill the `Verify` column with steps you actually ran; where you could not verify a
+   row, say so in *Known gaps* rather than guessing an outcome — an unverified row asserted as
+   fact is precisely the confident-wrong-answer failure this file exists to avoid.
+   Seed *Deliberately not supported* from decisions you mined in Phase 4.3 and anything the
+   owner mentioned rejecting. On a large existing project, **do not attempt exhaustive
+   coverage in the install** — map the surfaces a session is most likely to touch, then list
+   the unmapped ones in *Known gaps* with a BACKLOG entry. A partial map that is honest about
+   its edges beats a comprehensive one that is quietly wrong.
+   If the interview (Q6) says builds reach production users, also create `docs/releases/` and
+   copy the release-notes ritual; if not, note in the profile ADR that it was deferred and
+   what would trigger it.
+6. **Gates** (if profile includes them): instantiate SPEC-CONTRACT with §5–§7 standing prompts
    *mined from this project's churn* — the method: `git log` for the most-rewritten files →
    what got rewritten → root cause → which gate section it strengthens. If the project is too
    young to have churn, leave the findings section empty with the mining instructions inline —
@@ -121,14 +139,24 @@ the target. Resolve them by profile:
 - [ ] No dangling itqan-internal references survive (Phase 4 step 0's grep is clean).
 - [ ] No two docs answer the same question (grep for orphaned "start here"/"read first" claims).
 - [ ] State doc describes reality as of today (cross-check git/PRs).
+- [ ] `FEATURES.md` exists (both profiles), every row's `Verify` column was actually run or is
+      declared unverified in *Known gaps*, and no row asserts an outcome you did not observe.
+- [ ] The map's "Last reality-tested" line names the date and the commit/version you tested at.
+- [ ] Unmapped surfaces are listed in *Known gaps* **and** have a BACKLOG entry — the map's
+      honesty section must not become a second, competing backlog.
 - [ ] A fresh-eyes read of CLAUDE.md alone tells you: what this is, how to work on it, where
       everything lives, what never to do.
 
 ## Phase 6 — Land
 
-One branch, one PR: `chore/itqan-install`. The PR body lists: profile + a pointer to the
+One branch, one PR: `chore/itqan-install`, targeting the project's integration branch if it
+has one (never `main` directly, and never opened from a long-lived branch — see
+`rules/guardrails.md`, "Branch & merge discipline"). The PR body lists: profile + a pointer to the
 profile ADR (don't restate it), files created vs. modified, docs absorbed/superseded (with
 reasons), lessons seeded, and anything Phase 5 caught (including inspected-not-run commands).
+State the feature map's coverage explicitly — which surfaces are mapped, which are listed as
+known gaps, and whether the release-notes ritual was adopted or deferred. Coverage the owner
+thinks is complete but isn't is the one install outcome that actively misleads later sessions.
 The owner merges — the installer never self-merges. After merge, add/update the project's entry in Claude
 auto-memory: one line saying the project runs Itqan and the router is the entry point.
 

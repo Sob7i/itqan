@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itqan — Framework Dashboard</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface-2: #f2eee8;
+    --line: #e0d9cf;
+    --text: #1c1a17;
+    --muted: #6b645c;
+    --accent: #0f766e;
+    --accent-soft: #0f766e14;
+    --gold: #a1620a;
+    --gold-soft: #a1620a14;
+    --rose: #9f1239;
+    --rose-soft: #9f123914;
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131211; --surface: #1b1917; --surface-2: #232019; --line: #322d27;
+      --text: #ece8e2; --muted: #9a938a; --accent: #2dd4bf; --accent-soft: #2dd4bf1a;
+      --gold: #e0a44a; --gold-soft: #e0a44a1a; --rose: #fb7185; --rose-soft: #fb718519;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131211; --surface: #1b1917; --surface-2: #232019; --line: #322d27;
+    --text: #ece8e2; --muted: #9a938a; --accent: #2dd4bf; --accent-soft: #2dd4bf1a;
+    --gold: #e0a44a; --gold-soft: #e0a44a1a; --rose: #fb7185; --rose-soft: #fb718519;
+  }
+  :root[data-theme="light"] {
+    --bg: #faf8f5; --surface: #ffffff; --surface-2: #f2eee8; --line: #e0d9cf;
+    --text: #1c1a17; --muted: #6b645c; --accent: #0f766e; --accent-soft: #0f766e14;
+    --gold: #a1620a; --gold-soft: #a1620a14; --rose: #9f1239; --rose-soft: #9f123914;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+
+  /* ---------- header ---------- */
+  header { border-bottom: 1px solid var(--line); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  .eyebrow {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 .75rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.1; margin: 0 0 .1rem;
+    font-weight: 600; letter-spacing: -.02em;
+  }
+  .arabic { color: var(--accent); font-weight: 500; }
+  .tagline { color: var(--muted); font-size: 1.05rem; max-width: 46rem; margin: .6rem 0 1.4rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .badge {
+    font-family: var(--mono); font-size: .74rem; padding: .3rem .6rem;
+    border-radius: 99px; border: 1px solid var(--line); color: var(--muted);
+    background: var(--surface);
+  }
+  .badge.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .badge.warn { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+
+  /* ---------- sections ---------- */
+  section { margin: 3rem 0; }
+  h2 {
+    font-size: 1.35rem; margin: 0 0 .4rem; font-weight: 600; letter-spacing: -.01em;
+    display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+  }
+  h2 .n { font-family: var(--mono); font-size: .78rem; color: var(--accent); font-weight: 500; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 52rem; }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1rem .9rem;
+  }
+  .stat .v { font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  .stat .k {
+    font-family: var(--mono); font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--muted); margin-top: .45rem;
+  }
+
+  /* ---------- role cards ---------- */
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .85rem; }
+  .role {
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.1rem;
+  }
+  .role.new { border-left-color: var(--gold); }
+  .role h3 {
+    margin: 0 0 .1rem; font-size: .95rem; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  }
+  .role .q { color: var(--muted); font-size: .88rem; font-style: italic; margin: 0 0 .7rem; }
+  .role dl { margin: 0; font-size: .8rem; display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; }
+  .role dt { font-family: var(--mono); color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+  .role dd { margin: 0; font-family: var(--mono); font-size: .74rem; word-break: break-word; }
+  .tag-new {
+    font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold);
+    padding: .1rem .38rem; border-radius: 99px; white-space: nowrap;
+  }
+
+  /* ---------- callout ---------- */
+  .callout {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-left: 3px solid var(--gold); border-radius: var(--radius);
+    padding: 1rem 1.15rem; margin: 1.25rem 0; font-size: .92rem;
+  }
+  .callout.risk { border-left-color: var(--rose); }
+  .callout strong { color: var(--text); }
+  .callout p { margin: 0 0 .6rem; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ---------- flow ---------- */
+  .flow { display: grid; gap: .6rem; }
+  .phase {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1rem;
+  }
+  .phase-h {
+    font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--muted); margin-bottom: .75rem; display: flex; gap: .5rem; align-items: center;
+  }
+  .phase-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: .4rem; }
+  .step {
+    flex: 1 1 130px; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: .6rem .7rem; font-size: .8rem; min-width: 0;
+  }
+  .step b { display: block; font-weight: 600; font-size: .82rem; }
+  .step span { color: var(--muted); font-size: .74rem; }
+  .step.gate { border-color: var(--rose); background: var(--rose-soft); }
+  .step.gate b { color: var(--rose); }
+  .step.beh { border-color: var(--gold); background: var(--gold-soft); }
+  .step.beh b { color: var(--gold); }
+  .arrow { align-self: center; color: var(--muted); font-size: 1rem; flex: 0 0 auto; }
+  .loopback {
+    font-family: var(--mono); font-size: .7rem; color: var(--accent);
+    margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line);
+  }
+
+  /* ---------- tables ---------- */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; min-width: 480px; }
+  th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-family: var(--mono); font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted); font-weight: 500;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  code {
+    font-family: var(--mono); font-size: .82em; background: var(--surface-2);
+    padding: .1rem .3rem; border-radius: 4px; border: 1px solid var(--line);
+  }
+  .id { font-family: var(--mono); color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .id.gold { color: var(--gold); }
+
+  /* ---------- tree ---------- */
+  pre.tree {
+    font-family: var(--mono); font-size: .78rem; line-height: 1.65; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem;
+    overflow-x: auto; margin: 0;
+  }
+  pre.tree .c { color: var(--muted); }
+  pre.tree .hl { color: var(--gold); font-weight: 600; }
+
+  /* ---------- stage list ---------- */
+  ol.stages { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  ol.stages li {
+    counter-increment: s; position: relative; padding: .7rem 0 .7rem 2.6rem;
+    border-bottom: 1px solid var(--line); font-size: .9rem;
+  }
+  ol.stages li:last-child { border-bottom: none; }
+  ol.stages li::before {
+    content: counter(s); position: absolute; left: 0; top: .75rem;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--mono); font-size: .75rem; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted);
+  }
+  ol.stages li.done::before {
+    content: "✓"; background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+  ol.stages li.here::before { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  ol.stages li.here { background: var(--gold-soft); margin: 0 -.6rem; padding-left: 3.2rem; padding-right: .6rem; border-radius: 8px; }
+  ol.stages .when { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+    font-size: .82rem; color: var(--muted);
+  }
+  footer .contract {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1rem 1.15rem; margin-bottom: 1.25rem; color: var(--text); font-size: .88rem;
+  }
+  footer code { font-size: .8em; }
+  .meta { font-family: var(--mono); font-size: .72rem; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Framework Dashboard · self-contained, no build step</p>
+  <h1>Itqan <span class="arabic" lang="ar" dir="rtl">إتقان</span></h1>
+  <p class="tagline">
+    A pluggable framework that equips AI models to build production-grade software on any
+    project. It packages only what has demonstrably run — mined evidence, not methodology.
+  </p>
+  <div class="badges">
+    <span class="badge on">Stage 2 complete</span>
+    <span class="badge warn">Stage 3 — migration install, in progress</span>
+    <span class="badge">v1 · private (D9)</span>
+    <span class="badge">no CLI · model-executed install (D1)</span>
+  </div>
+</header>
+
+<section>
+  <div class="stats">
+    <div class="stat"><div class="v">7</div><div class="k">Roles</div></div>
+    <div class="stat"><div class="v">9</div><div class="k">Principles</div></div>
+    <div class="stat"><div class="v">11</div><div class="k">Decisions</div></div>
+    <div class="stat"><div class="v">8</div><div class="k">Standing rules</div></div>
+    <div class="stat"><div class="v">6</div><div class="k">Rituals</div></div>
+    <div class="stat"><div class="v">14</div><div class="k">Templates</div></div>
+    <div class="stat"><div class="v">2</div><div class="k">Profiles</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">01</span> The diagnosis</h2>
+  <p class="lede">
+    Six months of building Hadaya produced significant rework — and it did <em>not</em> come from
+    bad code or weak review. It came from fuzzy specs: decisions deferred until the code forced
+    them, then rewritten. 980 commits of churn reduce to a decision nobody made.
+  </p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Consequence</th><th>What it means in practice</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fix the spec layer, not the build layer</strong></td><td>A review factory checks code against a spec; with no firm spec it catches nothing that matters.</td></tr>
+        <tr><td><strong>The bottleneck is decision availability</strong></td><td>Models build faster than a human closes decisions. The human closes decisions; the system executes closed ones and invents no scope.</td></tr>
+        <tr><td><strong>The goal is yield, not speed</strong></td><td>More output from a fuzzy spec is faster sloppiness. Yield = usable code per unit effort, rework → zero.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span> The seven roles</h2>
+  <p class="lede">
+    Every instantiation, at any scale, fills seven roles. Six converged independently across
+    three live instances; <strong>Behaviour</strong> was added by D10 to close a gap none of them
+    had filled. A lite project fills the roles with a handful of files, a full one with a doc
+    system — the flow is identical either way.
+  </p>
+  <div class="roles">
+    <div class="role">
+      <h3>Router</h3>
+      <p class="q">Where is everything, how do we work?</p>
+      <dl><dt>Lite</dt><dd>CLAUDE.md</dd><dt>Full</dt><dd>CLAUDE.md</dd></dl>
+    </div>
+    <div class="role">
+      <h3>State</h3>
+      <p class="q">Where are we, what's next?</p>
+      <dl><dt>Lite</dt><dd>docs/HANDOFF.md</dd><dt>Full</dt><dd>COMPASS.md + handoffs/</dd></dl>
+    </div>
+    <div class="role">
+      <h3>Queue</h3>
+      <p class="q">What's decided and ready to build?</p>
+      <dl><dt>Lite</dt><dd>"Next up" in HANDOFF</dd><dt>Full</dt><dd>docs/specs/*.spec.md</dd></dl>
+    </div>
+    <div class="role">
+      <h3>Decisions</h3>
+      <p class="q">Why we chose X — don't re-litigate.</p>
+      <dl><dt>Lite</dt><dd>docs/DECISIONS.md</dd><dt>Full</dt><dd>+ COMPASS locked ledger</dd></dl>
+    </div>
+    <div class="role">
+      <h3>Lessons</h3>
+      <p class="q">What we must not re-buy.</p>
+      <dl><dt>Lite</dt><dd>docs/LEARNINGS.md</dd><dt>Full</dt><dd>MISTAKES → KNOWLEDGE</dd></dl>
+    </div>
+    <div class="role new">
+      <h3>Behaviour <span class="tag-new">D10 · new</span></h3>
+      <p class="q">What does the system do <em>today</em>?</p>
+      <dl><dt>Lite</dt><dd>docs/FEATURES.md</dd><dt>Full</dt><dd>+ docs/releases/</dd></dl>
+    </div>
+    <div class="role">
+      <h3>Record</h3>
+      <p class="q">What changed, and when?</p>
+      <dl><dt>Lite</dt><dd>git history</dd><dt>Full</dt><dd>CHANGELOG.md</dd></dl>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Behaviour vs. Record — the distinction the seventh role exists to hold.</strong></p>
+    <p>
+      Record is <em>delta-shaped and chronological</em>: what changed, in the order it changed.
+      Behaviour is <em>state-shaped and cumulative</em>: what is true right now, regardless of
+      when it became true. A changelog cannot answer <em>"does the system do X?"</em> without
+      replaying every entry ever written — and a spec cannot either, since specs describe intent
+      at build time, per feature, and go stale the moment the next feature touches the surface.
+    </p>
+  </div>
+
+  <div class="callout risk">
+    <p><strong>The staleness risk, stated plainly.</strong></p>
+    <p>
+      <code>FEATURES.md</code> is the highest-staleness-risk file in the spine: largest, and it
+      must change on every behavioural change rather than on a cadence. A stale feature map is
+      <em>worse than no feature map</em> — it produces confident wrong answers, where absence at
+      least produces a question. Two mechanisms defend it, and both are load-bearing: the
+      <code>paired-docs-update-together</code> rule, and the release ritual reality-testing the
+      map before every promotion. Adopting the file without the release-time verification adopts
+      the risk without the defense.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">03</span> How the system flows</h2>
+  <p class="lede">
+    Install runs once. The session loop runs forever. Release is gated on a human — twice.
+  </p>
+
+  <div class="flow">
+    <div class="phase">
+      <div class="phase-h">Install · once · model-executed, no tooling</div>
+      <div class="steps">
+        <div class="step"><b>Read</b><span>philosophy + spec + target repo</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Interview</b><span>6 decisions from the owner</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Profile</b><span>lite (default) or full</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Absorb</b><span>supersede, never duplicate</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Instantiate</b><span>slots, not content</span></div>
+        <span class="arrow">→</span>
+        <div class="step gate"><b>Owner merges</b><span>installer never self-merges</span></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-h">Every session</div>
+      <div class="steps">
+        <div class="step"><b>Session start</b><span>router → state, verify vs reality</span></div>
+        <span class="arrow">→</span>
+        <div class="step beh"><b>Already exists?</b><span>check FEATURES.md first</span></div>
+        <span class="arrow">→</span>
+        <div class="step gate"><b>Decision closed?</b><span>if not, the owner closes it</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Build</b><span>execute closed decisions only</span></div>
+        <span class="arrow">→</span>
+        <div class="step beh"><b>Session end</b><span>state · lessons · decisions · backlog · behaviour map</span></div>
+      </div>
+      <div class="loopback">↺ docs ship in the same commit/PR as the code they describe — never a follow-up</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-h">Release · only once builds reach production users</div>
+      <div class="steps">
+        <div class="step beh"><b>Diff the map</b><span>FEATURES.md since last release</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Release notes</b><span>what to check, and how</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Regression watch</b><span>from the code diff, not intuition</span></div>
+        <span class="arrow">→</span>
+        <div class="step gate"><b>Verify every row</b><span>failures are findings, not paperwork</span></div>
+        <span class="arrow">→</span>
+        <div class="step gate"><b>Owner approves bump</b><span>never silently tag</span></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Fold changelog · tag</b><span>promote</span></div>
+      </div>
+      <div class="loopback">↺ map drift found during verification → fix the map, log the lesson, record the finding</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>The one-way flow underneath:</strong> raw capture → distillation → rubric → sharper
+      specs, one writer per file per stage. The behaviour map is the exception that closes the
+      circle — written by the build, read by the next spec. That is how a system stops
+      re-deciding what it already does.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span> Decisions <span class="badge">do not re-litigate silently</span></h2>
+  <p class="lede">
+    Every decision that would otherwise surface mid-build, recorded with its rejected
+    alternatives. Full text and rationale in <code>docs/SPEC.md</code> §6.
+  </p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ID</th><th>Decision</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="id">D1</td><td>Carrier: model-executed install, no tooling in v1</td><td>Proven by install #1</td></tr>
+        <tr><td class="id">D2</td><td>Templates ship slots, not content</td><td>Mined</td></tr>
+        <tr><td class="id">D3</td><td>v1 packages only what ran</td><td>Mined</td></tr>
+        <tr><td class="id">D4</td><td>No cross-project rules sync; manual harvest instead</td><td>Mined</td></tr>
+        <tr><td class="id">D5</td><td>Name: itqan</td><td>Closed</td></tr>
+        <tr><td class="id">D6</td><td>Itqan governs itself (instance #4, its own dogfood)</td><td>Due at stage 3</td></tr>
+        <tr><td class="id">D7</td><td>First install target: nadim (lite, clean docs)</td><td>Done — nadim #9</td></tr>
+        <tr><td class="id">D8</td><td>Rules seed: minimal 8, mined only</td><td>Closed</td></tr>
+        <tr><td class="id">D9</td><td>Visibility: private for now</td><td>Closed</td></tr>
+        <tr><td class="id gold">D10</td><td>Behaviour is a seventh role, not a folder under Record</td><td><strong>Owner-asserted, not mined</strong></td></tr>
+        <tr><td class="id gold">D11</td><td>FEATURES ships in both profiles from day one</td><td>Exception to pain-gating</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout risk">
+    <p><strong>D10 carries an honest caveat.</strong></p>
+    <p>
+      Unlike D1–D9 it is <em>not mined</em> — none of the three live instances had a behaviour
+      map. It comes from a pain felt directly in agentic building: a model ships correct,
+      reviewed behaviour that no human forms a mental model of, and the debt compounds because
+      each unmapped behaviour makes the next spec blinder to what already exists. This is a
+      flagged exception to the "every rule carries mined evidence" non-goal.
+    </p>
+    <p>
+      <strong>Falsification condition:</strong> if installs #3–#5 produce feature maps that go
+      stale faster than they are read, or that no session actually consults, D10 is wrong and
+      Behaviour folds back into Record.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">05</span> Rituals &amp; standing rules</h2>
+  <p class="lede">Docs die by ritual, not abandonment. One page each; installs prune to what applies.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Ritual</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>session-start</code></td><td>Read router → state doc → <strong>verify against reality</strong> (git, PRs, the running app)</td></tr>
+        <tr><td><code>session-end</code></td><td>Checkpoint: state, log, lessons, decisions, backlog, behaviour map — same commit as the code</td></tr>
+        <tr><td><code>release-notes</code></td><td>Diff the behaviour map → verification steps → regression watch → the pre-production gate</td></tr>
+        <tr><td><code>release</code></td><td>Propose bump → wait for approval → fold changelog → tag → publish</td></tr>
+        <tr><td><code>distillation</code></td><td>Raw capture → rubric graduation → delete graduated lines</td></tr>
+        <tr><td><code>supersede</code></td><td>How a doc dies: archived-with-reason or superseded-by header, never silent abandonment</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="scroll" style="margin-top:1rem">
+    <table>
+      <thead><tr><th>Standing rule</th><th>Why it exists</th></tr></thead>
+      <tbody>
+        <tr><td><code>verify-before-claim</code></td><td>"Unaffected" claimed without checking the diff was caught by a reviewer, not self-caught</td></tr>
+        <tr><td><code>retest-after-change</code></td><td>"I tested earlier" is not proof after the code changed</td></tr>
+        <tr><td><code>deferred-work-goes-to-backlog</code></td><td>Prose-buried deferrals were repeatedly forgotten</td></tr>
+        <tr><td><code>never-silently-tag</code></td><td>Tags are irreversible and trigger downstream effects</td></tr>
+        <tr><td><code>external-API-fields-are-guilty</code></td><td>A wrong-field assumption shipped, then repeated in a sibling project</td></tr>
+        <tr><td><code>confirm-ambiguous-referent</code></td><td>Guessing between two adjacent targets caused real rework</td></tr>
+        <tr><td><code>paired-docs-update-together</code></td><td>Docs drift the moment they land separately — <strong>extended for the behaviour map</strong></td></tr>
+        <tr><td><code>comment-out-dont-delete</code></td><td>Deleting might-return UI forces a rebuild instead of a re-enable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout risk">
+    <p><strong>Human gates — where the system stops and waits.</strong></p>
+    <p>
+      Merging is <em>not an agent action</em>. The narrow rule is no-self-merge; the general
+      one is that an agent's output is a PR, and the PR is where its authority ends. Work flows
+      <code>feature branch → PR (agent opens) → integration branch → main (owner merges, after
+      a release)</code>. PRs are never opened from a long-lived branch unless the owner asks —
+      a PR headed by the integration branch promotes everything sitting on it, making its scope
+      an accident of timing rather than a decision.
+    </p>
+    <p>
+      The tempting exception — a clean, approved, single-commit PR with green checks — is
+      exactly the case where an agent's judgment feels sufficient and isn't: it cannot see
+      release timing, coordination, or why the owner is holding something back. "Ship it"
+      authorizes the <em>work</em>, not the merge. See <code>rules/guardrails.md</code>.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">06</span> Repo map</h2>
+<pre class="tree">itqan/
+├── README.md               <span class="c"># orientation + the flow chart</span>
+├── PHILOSOPHY.md           <span class="c"># the diagnosis + 9 principles</span>
+├── INSTALL.md              <span class="c"># the model-executed install protocol (D1)</span>
+├── docs/
+│   ├── SPEC.md             <span class="c"># decision-closed spec: roles, profiles, D1–D11</span>
+│   ├── MINING.md           <span class="c"># the evidence: what ran vs what was only designed</span>
+│   ├── <span class="hl">dashboard.html</span>      <span class="c"># this page — paired doc of the markdown</span>
+│   └── research/           <span class="c"># canonical upstream research</span>
+├── templates/              <span class="c"># the seven-role spine, with {{slots}}</span>
+│   ├── CLAUDE.router.md    <span class="c">#   entry point: doc map + rituals + conventions</span>
+│   ├── HANDOFF.md          <span class="c">#   single-track state (lite)</span>
+│   ├── COMPASS.md          <span class="c">#   multi-track board + decisions ledger (full)</span>
+│   ├── DECISIONS.md        <span class="c">#   short-form ADRs, newest last</span>
+│   ├── LEARNINGS.md        <span class="c">#   dated, prunable lessons (lite)</span>
+│   ├── MISTAKES.md         <span class="c">#   append-only raw capture (full)</span>
+│   ├── KNOWLEDGE.md        <span class="c">#   distilled rubric slot (full)</span>
+│   ├── BACKLOG.md          <span class="c">#   deferred-work tracker (both profiles)</span>
+│   ├── <span class="hl">FEATURES.md</span>         <span class="c">#   the behaviour map (both profiles) — D10/D11</span>
+│   ├── <span class="hl">RELEASE-NOTES.md</span>    <span class="c">#   per-release verification slice</span>
+│   ├── CHANGELOG.md        <span class="c">#   Keep-a-Changelog + changelog-on-merge</span>
+│   ├── SPEC-CONTRACT.md    <span class="c">#   the gate: §1–§4 describe, §5–§7 gate</span>
+│   └── spec.template.md    <span class="c">#   per-feature spec consuming the contract</span>
+├── rituals/                <span class="c"># one page each</span>
+│   ├── session-start.md · session-end.md
+│   ├── <span class="hl">release-notes.md</span>    <span class="c">#   pre-production verification</span>
+│   ├── release.md · distillation.md · supersede.md
+└── rules/
+    ├── standing-rules.md   <span class="c"># the 8 mined rules</span>
+    └── guardrails.md       <span class="c"># delegation, tiering, human gates,</span>
+                            <span class="c">#   branch &amp; merge discipline</span></pre>
+</section>
+
+<section>
+  <h2><span class="n">07</span> Build order <span class="badge warn">pain-gated</span></h2>
+  <ol class="stages">
+    <li class="done"><strong>Spec + mining committed</strong>, repo skeleton. <span class="when">2026-07-09</span></li>
+    <li class="done"><strong>Payload written</strong> — philosophy, install protocol, templates, rituals, rules. 3 integration defects found and fixed. <span class="when">2026-07-09</span></li>
+    <li class="done"><strong>First install — win condition met.</strong> A fresh agent executed INSTALL.md cold on nadim → PR with zero hand-editing, plus a 6-item protocol-defect report, all fixed same-day. <span class="when">2026-07-09</span></li>
+    <li class="done"><strong>The Behaviour role (D10/D11)</strong> — seventh role, two templates, the release-notes ritual, wired into router, INSTALL and the paired-docs rule. <span class="when">2026-07-18</span></li>
+    <li class="here"><strong>Migration install</strong> — absorb hadaya's existing docs. Proves the absorb path, and is the first real test of D10: hadaya has three shipped releases whose behaviour was never mapped, so its map must be <em>reconstructed</em> rather than accumulated. Itqan also self-instantiates (D6). <span class="when">← you are here</span></li>
+    <li><strong>Then</strong> — harvest learnings back (D4), revisit packaging (D1) and the loop blueprint when their pain is felt. Check D10's falsification condition after installs #3–#5.</li>
+  </ol>
+</section>
+
+<footer>
+  <div class="contract">
+    <strong>Keeping this page honest.</strong> The dashboard is a <em>paired doc</em> of the
+    markdown it summarizes — under the <code>paired-docs-update-together</code> standing rule,
+    any PR that changes the framework's structure (a role, a template, a ritual, a decision, the
+    stage) updates this file in the same PR. It is not generated by a script: Itqan ships no
+    tooling by D1, and a generator would be exactly the dead machinery that decision exists to
+    avoid. If you find this page disagreeing with the markdown, the markdown wins — fix the page
+    and record the drift as a lessons entry, because the drift means the rule slipped.
+  </div>
+  <p class="meta">
+    Reflects SPEC D1–D11 · stage 3 · last updated 2026-07-18 ·
+    source of truth: <a href="SPEC.md">docs/SPEC.md</a>
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
