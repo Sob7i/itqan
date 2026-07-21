@@ -42,3 +42,21 @@ and waiting for approval is the human gate; it is not optional and not a formali
 Tagging on your own judgment because the bump "seemed obvious," or writing changelog entries
 at release time instead of finding them already there from `[Unreleased]` — both defeat the
 reason this ritual exists.
+
+## Known limitation — the shared `[Unreleased]` section
+
+Step 6 works because entries land with their PRs. But they all land in the *same*
+`[Unreleased]` block, so two feature branches open at once collide there — same file, often
+the same insertion point — and every such pair pays a manual conflict resolution that has
+nothing to do with the work. The cost is small per incident and constant in aggregate; under
+parallel agent execution, where several PRs are in flight at once, it is a standing tax
+(observed repeatedly across one project's go-live: every pair of concurrent doc PRs conflicted
+on `[Unreleased]`).
+
+**Intended evolution — changelog lanes.** Each PR writes its entry to its *own* fragment file
+(a `changelog.d/<id>.md` "news fragment" — the changesets / towncrier shape) instead of
+editing a shared section. The fold step (step 3) assembles the fragments into the
+`## [X.Y.Z]` section and deletes them. PRs never touch a common file, so they cannot conflict
+there; the fold turns "resolve N conflicts by hand" into a mechanical assembly an orchestrator
+runs. Not yet built — captured here because the release ritual is where the assembly lands and
+where a future implementer will look.

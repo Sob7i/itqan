@@ -18,6 +18,13 @@ are considered stable across multiple real installs.
 
 ### Added
 
+- `rituals/release.md` gains a **Known limitation — the shared `[Unreleased]` section**: the
+  changelog-lanes intended evolution. Entries currently all land in one `[Unreleased]` block,
+  so concurrent PRs collide there and pay a manual conflict resolution each time — a standing
+  tax under parallel agent execution. The documented direction is per-PR fragment files
+  (`changelog.d/<id>.md`, changesets/towncrier shape) that the release fold assembles, so PRs
+  never touch a shared file. Not yet built; captured for pickup.
+
 ### Changed
 
 ### Fixed
