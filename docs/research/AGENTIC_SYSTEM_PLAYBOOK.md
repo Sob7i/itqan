@@ -48,22 +48,51 @@ turn caps and spend caps convert runaway sessions into pages; (3) a notify step 
 Spec → Build → Eval → Memory → Knowledge → (sharper) Spec → …
 ```
 
-At runtime this unrolls into the 7-step sprint loop:
+At runtime this unrolls into the 8-step sprint loop:
 
 ```
 1 TRIGGER   scheduled wake-up (no human at keyboard)
-2 DISCOVER  read COMPASS → find the next decision-closed spec; none? → page + halt clean
-3 LOAD CTX  inject KNOWLEDGE.md (rubric) + the spec into the session
-4 BUILD     plan → implement → review → qa, against the closed spec only
+2 DISCOVER  read the loop queue → next `spec-closed` row → write `building` to CLAIM it (a lease)
+            before any work; none qualifies? → page + halt clean. A row already `building` is a
+            live claim — never re-picked; still `building` on a later TRIGGER = a crashed/hung
+            run → page, don't silently re-run (front-end twin of step 7).
+3 LOAD CTX  inject KNOWLEDGE.md (rubric) + the invariants constitution + the spec
+4 BUILD     plan → implement → review → qa → SHIP, against the closed spec only
 5 EVAL      diff checked vs spec + rubric (cheap model); fail 3× → BLOCKED → page
 6 MEMORY    auto-append what eval caught to MISTAKES.md (no asking)
-7 NOTIFY    phone message: "Shipped: PR #NN" or "BLOCKED: <where, why>"
+7 STATE     auto-write the run's queue row (→ `shipped` / `blocked`) AND append the track's
+            HANDOFF log — no asking. Symmetric with MEMORY.
+8 NOTIFY    phone message: "Shipped: PR #NN" or "BLOCKED: <where, why>"
 ```
 
 The loop is self-improving because step 6 feeds step 3 of every future run: eval writes the raw
 log, a periodic distillation pass graduates durable lessons into KNOWLEDGE.md, and the next spec
 is written against a sharper rubric. That pipeline — not any clever component — is the memory
 system.
+
+**Step 7 (STATE) is not bookkeeping — it is what makes the loop advance.** The v1 design automated
+*learning* capture (step 6 → MISTAKES.md) but left *state* capture (the queue, the handoff) as a
+manual human ritual. That is fine attended and fatal unattended: a run ships PR #NN, yet the queue
+still marks the spec queued and the router still points at the old work, so the next TRIGGER's
+DISCOVER re-reads stale state and can re-pick finished work. Learning advances; state doesn't. So
+STATE is a mandatory final step, symmetric with MEMORY — which requires the queue to carry a
+**machine-updatable status field** an agent can flip one cell of, not prose an agent must rewrite.
+The human checkpoint ritual survives for attended sessions; step 7 is its unattended twin.
+
+**Shipping conventions (step 4 SHIP) — no re-invention.** Every builder — human, attended session,
+or unattended run — ships the same way, following the project's existing shipping guide rather
+than improvising: branch-per-spec off the integration branch, only this task's files staged, small
+focused commits, a changelog entry for anything user-facing, one PR. The loop **opens** the PR and
+pages; **a human merges** — the loop never merges its own work. If a convention is missing or
+unclear, that gap is fixed in the shipping guide *first* — a builder never ships against an
+undocumented convention.
+
+> **Instance note (2026-08-04):** steps 2/7 and the shipping conventions above were back-ported
+> from the `salla-apps` operating instance, where they were added 2026-07-23 and had been running
+> since. This canonical copy still described the 7-step loop for twelve days — the exact
+> silent-drift failure the framework's own supersede ritual exists to prevent, caught only when
+> the two copies were diffed. It is the argument for pointing at a canonical doc rather than
+> copying it.
 
 ---
 
@@ -75,8 +104,8 @@ direction** — raw capture → distillation → rubric → sharper specs. Nothi
 
 | Layer | File | Written by / when | Read by / when |
 |-------|------|-------------------|----------------|
-| **Orientation (state)** | `docs/planning/COMPASS.md` | Checkpoint ritual, end of every session | Every session/run, first thing (step 2 DISCOVER) |
-| **Per-track state** | `docs/planning/handoffs/HANDOFF-*.md` | The session working that track | When the track is opened |
+| **Orientation (state)** | `docs/planning/COMPASS.md` | **Step 7 STATE, automatically** every run — plus the human checkpoint ritual for attended sessions | Every session/run, first thing (step 2 DISCOVER) |
+| **Per-track state** | `docs/planning/handoffs/HANDOFF-*.md` | **Step 7 STATE** — the session/run working that track | When the track is opened |
 | **Work queue** | `docs/specs/*.spec.md` (decision-closed) | You, Mon/Tue planning | Step 2 DISCOVER picks the next one |
 | **Rubric (distilled)** | `KNOWLEDGE.md` + invariants constitution | Distillation pass (Friday, or when MISTAKES.md grows) | Step 3 LOAD CTX + step 5 EVAL — binds writer and reviewer |
 | **Raw capture** | `MISTAKES.md` (append-only, no schema) | Step 6 MEMORY, automatically via `/learn` | Distillation pass only |

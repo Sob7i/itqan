@@ -22,6 +22,15 @@ are considered stable across multiple real installs.
 
 ### Fixed
 
+- **Back-ported the loop's `STATE` step and shipping conventions into the canonical playbook**
+  (`docs/research/AGENTIC_SYSTEM_PLAYBOOK.md`). The canonical copy still described a **7-step**
+  loop while the `salla-apps` operating instance had been running the **8-step** version — with
+  the mandatory step-7 `STATE` write-back, the DISCOVER lease on `building` rows, and the explicit
+  step-4 SHIP conventions — since 2026-07-23. The canonical doc was twelve days behind its own
+  instance. Recorded inline in the playbook as evidence for pointing at a canonical doc rather
+  than copying it, since a copy that drifts silently is the failure mode `rituals/supersede.md`
+  exists to prevent.
+
 ### Documentation
 
 ---
