@@ -18,7 +18,27 @@ are considered stable across multiple real installs.
 
 ### Added
 
+- `docs/MINING.md` gains **§4.1 — post-install evidence from the agentic-os install**, the first
+  evidence about the standing rules from watching them *operate* across ~11 sub-agent tickets
+  rather than from the transcripts they were mined out of. The finding: the rules divided by the
+  **shape of their trigger**, not by importance. The four whose *How to apply* names an externally
+  observable event were followed consistently, including by fresh sub-agents; the one whose trigger
+  requires self-assessment (`verify-before-claim` — *"before writing a claim"*) was violated
+  repeatedly by agents that had it in context, and twice by the lead in a single day.
+
 ### Changed
+
+- `rules/standing-rules.md` — **`verify-before-claim` gains five named triggers.** The rule and its
+  mined evidence are unchanged; what is added is a list of observable moments at which it fires, so
+  it no longer depends on the reader first classifying their own output as a claim. The triggers:
+  writing a number into a document; writing *"still works"/"unchanged"/"unaffected"/"no
+  regression"*; making an edit that deletes or replaces a range; reporting a suite result; saying a
+  check covers a behaviour. Each carries evidence from the agentic-os install (`docs/MINING.md`
+  §4.1).
+- `rules/standing-rules.md` gains **a note on the shape of these rules** — a constraint on how
+  future rules are written, not a ninth rule: a rule's trigger should be something that happens,
+  not something you must notice about yourself. No rule was added, so SPEC §7's mined-evidence bar
+  for new rules is untouched.
 
 ### Fixed
 
