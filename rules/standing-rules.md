@@ -14,6 +14,52 @@ scope was caught by an external reviewer, not self-caught.
 **How to apply:** before writing a claim, run the check that would falsify it — diff scope,
 git status, a live probe. If you can't check it, say "unverified," don't assert it.
 
+**Named triggers — the rule fires at these moments, whether or not it feels like a claim.**
+Added 2026-08-20 from the agentic-os install (`docs/MINING.md` §4.1). *"Before writing a
+claim"* asks you to first classify your own output as a claim, and that classification fails
+exactly when you are confident — which is when the rule was needed. Each trigger below is an
+**observable event** instead, so it fires without self-assessment:
+
+1. **You are about to write a number into a document** — a count, a total, a version, a date.
+   Run the command that produces it, in the working tree the document describes. Do not carry
+   a number forward from earlier in the session and do not compute it in your head.
+2. **You are about to write "still works", "unchanged", "unaffected", or "no regression".**
+   Run the thing. These four phrases are the rule's original evidence and they have not stopped.
+3. **You are about to make an edit that deletes or replaces a range** — a slice between two
+   anchors, a regex spanning lines, a rewrite of a section. Assert what is being removed:
+   count the items before and after and refuse if the delta is not what you intended. An edit
+   that anchors on "the next thing" is asserting those two anchors are adjacent, and that is
+   itself an unverified claim.
+4. **You are about to report a test or suite result.** Read the summary line and the count,
+   not the last line of output. A run that crashed can print passes and exit before its
+   summary; an edit that silently failed to apply leaves the old result on screen.
+5. **You are about to say a check covers a behaviour.** Break the behaviour, watch the check
+   go red, restore it. A check demonstrated only in the passing direction has demonstrated
+   nothing about what it would catch.
+
+## A note on the shape of these rules
+
+*Added 2026-08-20 from the agentic-os install — evidence in `docs/MINING.md` §4.1.*
+
+Across one real install, the rules in this file divided cleanly by the shape of their **How to
+apply**, not by their importance:
+
+- Those whose trigger is an **externally observable event** were followed consistently.
+  *deferred-work-goes-to-backlog* fires on "the moment you decide 'not now'";
+  *external-API-fields-are-guilty-until-verified* on "any external API field a decision keys
+  on"; *paired-docs-update-together* on "before opening a PR". Each names something that
+  happens in the world, and each was obeyed — including by sub-agents that had read the rules
+  once, at the start of a task.
+- The one whose trigger required **self-assessment** was violated repeatedly, by the same
+  agents, in the same sessions, while the rule sat in their context. *verify-before-claim* said
+  "before writing a claim", which only fires if you have already noticed you are claiming.
+
+**So: when writing or amending a rule, make its trigger something that happens, not something
+you must notice about yourself.** A rule that asks the reader to assess their own state is
+advice; the same rule pinned to an observable moment is a procedure. This is not a new rule and
+does not need mined evidence of its own — it is a constraint on how the existing eight are
+written, and the amendment to *verify-before-claim* above is the first application of it.
+
 ## retest-after-change
 
 **Rule:** any code change invalidates prior test results; retest, don't cite an earlier pass.

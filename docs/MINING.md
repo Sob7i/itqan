@@ -134,6 +134,49 @@ the content the framework's rubric *slot* holds, more proof the slot/content bou
 
 ---
 
+## 4.1 Post-install evidence: agentic-os, first sustained run (2026-08-20)
+
+**Source:** the agentic-os install (itqan installed 2026-07-27), across Stage 3 and Stage 3b —
+roughly eleven tickets executed by sub-agents under lead review, each agent reading the installed
+`CLAUDE.md` with the pruned standing rules in it. This is the first evidence about the rules from
+watching them **operate**, rather than from the transcripts they were mined out of.
+
+**The finding: the rules divided by the shape of their trigger, not by importance or by how
+prominently they were stated.**
+
+Followed consistently, including by fresh sub-agents that read the rules once at task start:
+
+| Rule | Its trigger | Observed |
+|---|---|---|
+| `deferred-work-goes-to-backlog` | *"the moment you decide 'not now'"* | 63 backlog entries; findings landed as entries rather than dissolving into PR prose |
+| `external-API-fields-are-guilty-until-verified` | *"any external API field a decision keys on"* | Shaped a spec section outright, and caught that no real `agentos.yml` existed anywhere — so the format was defined deliberately instead of guessed |
+| `paired-docs-update-together` | *"before opening a PR"* | The behaviour map stayed current across every PR |
+| `confirm-ambiguous-referent` | *"if you notice yourself picking one of two plausible readings"* | Invoked **by name** by a sub-agent, which flagged a spec-versus-code tension rather than silently choosing a reading |
+
+Violated repeatedly, in the same sessions, by agents with the rule in context:
+
+| Rule | Its trigger | Observed |
+|---|---|---|
+| `verify-before-claim` | *"before writing a claim"* | Roughly seven tickets shipped acceptance checks that passed for the wrong reason. The **lead** violated it twice in one day: a suite count written into a state document without running the count, and a scripted edit that deleted 50 of 61 backlog entries by slicing between two anchors 323 lines apart without asserting what lay between them |
+
+**The mechanism.** *"Before writing a claim"* only fires once you have classified your own output
+as a claim — and that classification fails precisely when you are confident, which is the state the
+rule exists to catch. The four rules that held name an **event in the world**: you decided not now;
+you are keying on an API field; you are opening a PR; you are choosing between two readings. None
+requires you to be suspicious of yourself first.
+
+**A second-order confirmation, from the same install.** Briefing sub-agents with the quality bar as
+a *principle* ("prove every check by making it fail") produced no change across six tickets. Briefing
+the next agent with **two named prior failures and two named probes to run** produced an agent that
+ran the probes, found a hole in its own work, and closed it before review — the first time that class
+was self-caught there. Same shape, one level up: a bar stated as a principle is advice; the same bar
+stated as a trigger and a procedure is followed.
+
+**→ Consequence:** `verify-before-claim` gains **named triggers** rather than a rewritten rule
+(`rules/standing-rules.md`), and the file gains a short constraint on how future rules are written.
+No rule was added — SPEC §7's bar for that is unchanged, and this evidence supports amending an
+existing rule's *How to apply*, not minting a ninth.
+
 ## 5. Sources
 
 - `hadaya/docs/research/AGENTIC_ENGINEERING_SYSTEM.MD` — the diagnosis (rework ← fuzzy specs; yield over speed)
